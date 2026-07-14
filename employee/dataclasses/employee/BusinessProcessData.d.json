@@ -1,0 +1,10 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0-dev/project/data-class.json",
+  "simpleName" : "BusinessProcessData",
+  "namespace" : "employee",
+  "fields" : [ {
+      "name" : "employeeId",
+      "modifiers" : [ ],
+      "comment" : "ID of the saved Employee entity (populated after form submission)"
+    } ]
+}

@@ -1,0 +1,71 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0-dev/project/data-class.json",
+  "simpleName" : "EmployeeDetailsData",
+  "namespace" : "employee.EmployeeDetails",
+  "fields" : [ {
+      "name" : "firstName",
+      "modifiers" : [ ],
+      "comment" : "Employee's first name"
+    }, {
+      "name" : "lastName",
+      "modifiers" : [ ],
+      "comment" : "Employee's last name"
+    }, {
+      "name" : "dateOfBirth",
+      "type" : "java.time.LocalDate",
+      "modifiers" : [ ],
+      "comment" : "Date of birth (must be in the past)"
+    }, {
+      "name" : "gender",
+      "type" : "employee.Gender",
+      "modifiers" : [ ],
+      "comment" : "Gender selection"
+    }, {
+      "name" : "nationalId",
+      "modifiers" : [ ],
+      "comment" : "National ID or Passport number (optional)"
+    }, {
+      "name" : "email",
+      "modifiers" : [ ],
+      "comment" : "Work email address"
+    }, {
+      "name" : "phoneNumber",
+      "modifiers" : [ ],
+      "comment" : "Contact phone number (optional)"
+    }, {
+      "name" : "address",
+      "modifiers" : [ ],
+      "comment" : "Street address (optional)"
+    }, {
+      "name" : "city",
+      "modifiers" : [ ],
+      "comment" : "City (optional)"
+    }, {
+      "name" : "country",
+      "modifiers" : [ ],
+      "comment" : "Country (optional)"
+    }, {
+      "name" : "department",
+      "modifiers" : [ ],
+      "comment" : "Department name"
+    }, {
+      "name" : "position",
+      "modifiers" : [ ],
+      "comment" : "Job title / position"
+    }, {
+      "name" : "employmentType",
+      "type" : "employee.EmploymentType",
+      "modifiers" : [ ],
+      "comment" : "Employment type"
+    }, {
+      "name" : "startDate",
+      "type" : "java.time.LocalDate",
+      "modifiers" : [ ],
+      "comment" : "Employment start date"
+    }, {
+      "name" : "bean",
+      "type" : "employee.bean.EmployeeDetailsBean",
+      "modifiers" : [ ],
+      "comment" : "Controller bean for this dialog"
+    } ]
+}

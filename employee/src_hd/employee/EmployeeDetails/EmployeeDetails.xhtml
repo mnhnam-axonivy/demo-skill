@@ -1,0 +1,274 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:f="jakarta.faces.core"
+  xmlns:h="jakarta.faces.html" xmlns:ui="jakarta.faces.facelets"
+  xmlns:ic="http://ivyteam.ch/jsf/component" xmlns:p="http://primefaces.org/ui"
+  xmlns:pe="http://primefaces.org/ui/extensions">
+<h:body>
+  <ui:composition template="/layouts/frame-10-full-width.xhtml">
+    <ui:define name="title">#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/title')}</ui:define>
+    <ui:define name="content">
+
+      <div class="card">
+        <h:form id="form" styleClass="grid w-full">
+
+          <div class="col-12">
+            <p:messages id="form-messages" showDetail="true" />
+          </div>
+
+          <!-- Personal Information -->
+          <div class="col-12">
+            <p:panel header="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/sectionPersonal')}">
+              <div class="grid">
+
+                <div class="col-6 p-fluid grid pr-1">
+
+                  <div class="grid p-fluid field col-12 align-content-center align-items-center">
+                    <div class="col-5 font-semibold pr-2">
+                      <p:outputLabel for="first-name"
+                        value="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/firstName')}" />
+                    </div>
+                    <div class="col-7">
+                      <p:inputText id="first-name" value="#{data.firstName}" styleClass="w-full"
+                        required="true"
+                        requiredMessage="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/firstNameRequired')}" />
+                    </div>
+                  </div>
+
+                  <div class="grid p-fluid field col-12 align-content-center align-items-center">
+                    <div class="col-5 font-semibold pr-2">
+                      <p:outputLabel for="date-of-birth"
+                        value="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/dateOfBirth')}" />
+                    </div>
+                    <div class="col-7">
+                      <p:datePicker id="date-of-birth" value="#{data.dateOfBirth}"
+                        showIcon="true" pattern="dd.MM.yyyy" required="true"
+                        requiredMessage="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/dateOfBirthRequired')}"
+                        converterMessage="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/dateOfBirthInvalidDate')}" />
+                    </div>
+                  </div>
+
+                  <div class="grid p-fluid field col-12 align-content-center align-items-center">
+                    <div class="col-5 font-semibold pr-2">
+                      <p:outputLabel for="national-id"
+                        value="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/nationalId')}" />
+                    </div>
+                    <div class="col-7">
+                      <p:inputText id="national-id" value="#{data.nationalId}" styleClass="w-full" />
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="col-6 p-fluid grid pl-1">
+
+                  <div class="grid p-fluid field col-12 align-content-center align-items-center">
+                    <div class="col-5 font-semibold pr-2">
+                      <p:outputLabel for="last-name"
+                        value="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/lastName')}" />
+                    </div>
+                    <div class="col-7">
+                      <p:inputText id="last-name" value="#{data.lastName}" styleClass="w-full"
+                        required="true"
+                        requiredMessage="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/lastNameRequired')}" />
+                    </div>
+                  </div>
+
+                  <div class="grid p-fluid field col-12 align-content-center align-items-center">
+                    <div class="col-5 font-semibold pr-2">
+                      <p:outputLabel for="gender"
+                        value="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/gender')}" />
+                    </div>
+                    <div class="col-7">
+                      <p:selectOneMenu id="gender" value="#{data.gender}" styleClass="w-full"
+                        required="true"
+                        requiredMessage="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/genderRequired')}">
+                        <f:selectItem
+                          itemLabel="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/genderPlaceholder')}"
+                          itemValue="#{null}" noSelectionOption="true" />
+                        <f:selectItems value="#{data.bean.genderValues}" var="g"
+                          itemLabel="#{g.displayName}" itemValue="#{g}" />
+                      </p:selectOneMenu>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </p:panel>
+          </div>
+
+          <!-- Contact Information -->
+          <div class="col-12">
+            <p:panel header="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/sectionContact')}">
+              <div class="grid">
+
+                <div class="col-6 p-fluid grid pr-1">
+
+                  <div class="grid p-fluid field col-12 align-content-center align-items-center">
+                    <div class="col-5 font-semibold pr-2">
+                      <p:outputLabel for="email"
+                        value="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/email')}" />
+                    </div>
+                    <div class="col-7">
+                      <p:inputText id="email" value="#{data.email}" styleClass="w-full"
+                        required="true"
+                        requiredMessage="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/emailRequired')}" />
+                    </div>
+                  </div>
+
+                  <div class="grid p-fluid field col-12 align-content-center align-items-center">
+                    <div class="col-5 font-semibold pr-2">
+                      <p:outputLabel for="country"
+                        value="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/country')}" />
+                    </div>
+                    <div class="col-7">
+                      <p:selectOneMenu id="country" value="#{data.country}" styleClass="w-full">
+                        <p:ajax event="change" update="city" resetValues="true" />
+                        <f:selectItem
+                          itemLabel="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/countryPlaceholder')}"
+                          itemValue="" noSelectionOption="true" />
+                        <f:selectItems value="#{data.bean.countries}" />
+                      </p:selectOneMenu>
+                    </div>
+                  </div>
+
+                  <div class="grid p-fluid field col-12 align-content-center align-items-center">
+                    <div class="col-5 font-semibold pr-2">
+                      <p:outputLabel for="address"
+                        value="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/address')}" />
+                    </div>
+                    <div class="col-7">
+                      <p:inputText id="address" value="#{data.address}" styleClass="w-full" />
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="col-6 p-fluid grid pl-1">
+
+                  <div class="grid p-fluid field col-12 align-content-center align-items-center">
+                    <div class="col-5 font-semibold pr-2">
+                      <p:outputLabel for="phone-number"
+                        value="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/phoneNumber')}" />
+                    </div>
+                    <div class="col-7">
+                      <p:inputText id="phone-number" value="#{data.phoneNumber}" styleClass="w-full" />
+                    </div>
+                  </div>
+
+                  <div class="grid p-fluid field col-12 align-content-center align-items-center">
+                    <div class="col-5 font-semibold pr-2">
+                      <p:outputLabel for="city"
+                        value="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/city')}" />
+                    </div>
+                    <div class="col-7">
+                      <p:selectOneMenu id="city" value="#{data.city}" styleClass="w-full">
+                        <f:selectItem
+                          itemLabel="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/cityPlaceholder')}"
+                          itemValue="" noSelectionOption="true" />
+                        <f:selectItems value="#{data.bean.getCities(data.country)}" />
+                      </p:selectOneMenu>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </p:panel>
+          </div>
+
+          <!-- Employment Information -->
+          <div class="col-12">
+            <p:panel header="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/sectionEmployment')}">
+              <div class="grid">
+
+                <div class="col-6 p-fluid grid pr-1">
+
+                  <div class="grid p-fluid field col-12 align-content-center align-items-center">
+                    <div class="col-5 font-semibold pr-2">
+                      <p:outputLabel for="department"
+                        value="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/department')}" />
+                    </div>
+                    <div class="col-7">
+                      <p:selectOneMenu id="department" value="#{data.department}" styleClass="w-full"
+                        required="true"
+                        requiredMessage="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/departmentRequired')}">
+                        <f:selectItem
+                          itemLabel="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/departmentPlaceholder')}"
+                          itemValue="" noSelectionOption="true" />
+                        <f:selectItems value="#{data.bean.departments}" />
+                      </p:selectOneMenu>
+                    </div>
+                  </div>
+
+                  <div class="grid p-fluid field col-12 align-content-center align-items-center">
+                    <div class="col-5 font-semibold pr-2">
+                      <p:outputLabel for="employment-type"
+                        value="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/employmentType')}" />
+                    </div>
+                    <div class="col-7">
+                      <p:selectOneMenu id="employment-type" value="#{data.employmentType}"
+                        styleClass="w-full" required="true"
+                        requiredMessage="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/employmentTypeRequired')}">
+                        <f:selectItem
+                          itemLabel="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/employmentTypePlaceholder')}"
+                          itemValue="#{null}" noSelectionOption="true" />
+                        <f:selectItems value="#{data.bean.employmentTypeValues}" var="et"
+                          itemLabel="#{et.displayName}" itemValue="#{et}" />
+                      </p:selectOneMenu>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="col-6 p-fluid grid pl-1">
+
+                  <div class="grid p-fluid field col-12 align-content-center align-items-center">
+                    <div class="col-5 font-semibold pr-2">
+                      <p:outputLabel for="position"
+                        value="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/position')}" />
+                    </div>
+                    <div class="col-7">
+                      <p:selectOneMenu id="position" value="#{data.position}" styleClass="w-full"
+                        required="true"
+                        requiredMessage="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/positionRequired')}">
+                        <f:selectItem
+                          itemLabel="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/positionPlaceholder')}"
+                          itemValue="" noSelectionOption="true" />
+                        <f:selectItems value="#{data.bean.positions}" />
+                      </p:selectOneMenu>
+                    </div>
+                  </div>
+
+                  <div class="grid p-fluid field col-12 align-content-center align-items-center">
+                    <div class="col-5 font-semibold pr-2">
+                      <p:outputLabel for="start-date"
+                        value="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/startDate')}" />
+                    </div>
+                    <div class="col-7">
+                      <p:datePicker id="start-date" value="#{data.startDate}"
+                        showIcon="true" pattern="dd.MM.yyyy" required="true"
+                        requiredMessage="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/startDateRequired')}"
+                        converterMessage="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/startDateInvalidDate')}" />
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </p:panel>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="col-12 mt-3 text-right">
+            <p:commandLink id="cancel" actionListener="#{ivyWorkflowView.cancel()}" process="@this"
+              value="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/cancel')}"
+              styleClass="ui-button-secondary mr-2" />
+            <p:commandButton id="proceed" actionListener="#{logic.close}"
+              value="#{ivy.cms.co('/Dialogs/employee/EmployeeDetails/proceed')}"
+              update="form" icon="si si-check-1" styleClass="ui-button-primary" />
+          </div>
+
+        </h:form>
+      </div>
+
+    </ui:define>
+  </ui:composition>
+</h:body>
+</html>

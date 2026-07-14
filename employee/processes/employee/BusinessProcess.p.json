@@ -1,0 +1,58 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0-dev/project/process.json",
+  "id" : "19F5FD061C84D3AE",
+  "config" : {
+    "data" : "employee.BusinessProcessData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "start",
+      "config" : {
+        "signature" : "start",
+        "request" : {
+          "name" : "Employee Information Input"
+        },
+        "permission" : {
+          "roles" : [
+            "HRStaff"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f3", "to" : "f2" }
+      ]
+    }, {
+      "id" : "f2",
+      "type" : "UserTask",
+      "name" : "Enter Employee Details",
+      "config" : {
+        "dialog" : "employee.EmployeeDetails:start()",
+        "task" : {
+          "name" : "Enter Employee Details",
+          "responsible" : {
+            "roles" : [
+              "HRStaff"
+            ]
+          },
+          "skipTasklist" : true
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 224, "y" : 64 },
+        "size" : { "width" : 128 }
+      },
+      "connect" : [
+        { "id" : "f4", "to" : "f1" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 416, "y" : 64 }
+      }
+    } ]
+}
